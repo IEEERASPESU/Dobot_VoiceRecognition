@@ -10,7 +10,6 @@ Speech is captured through a microphone, converted to text using Google's Speech
 - Real-time speech recognition using `speech_recognition`
 - Voice commands for 3D motion and suction control
 - Continuous background listening in a separate thread
-- Graceful shutdown using `Ctrl + C`
 - Adjustable movement step size (`delta`)
 
 ---
@@ -65,9 +64,9 @@ pip install speechrecognition
 
 1. Open Dobot Lab in your browser and navigate to Python Lab.
 2. Connect your Dobot Magician to your computer.
-3. Upload this code and run the program(green flag).
+3. Upload this code and run the program (green flag).
 4. Speak one of the supported commands (e.g., “move up”, “suction on”).
-5. Stop the program(red box).
+5. Stop the program (red box).
 
 ---
 
@@ -96,3 +95,16 @@ pip install speechrecognition
 
 ---
 
+Safety notes (important)
+-------------------------
+- Always run the robot with an empty workspace or with emergency stop within reach while testing. Start with very low sensitivity values and small safe coordinate ranges.
+- Test movement logic without the end effector attached first. Use dry runs where the robot is moving in the air to confirm axes map the way you expect.
+
+---
+
+## Author
+
+**Ashvin Lobo**  
+Project: *Voice Controlled Dobot Magician*  
+Language: *Python 3*  
+Version: *1.0
