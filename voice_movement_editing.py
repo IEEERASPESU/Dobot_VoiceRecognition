@@ -15,7 +15,7 @@ mic = sr.Microphone()
 # Shared command stack. The listener thread appends recognised commands
 # here and the main thread reads them to control the robot.
 # Note: access to this list is not synchronized in this script and
-# could cause race conditions in heavy concurrent usage. See notes below.
+# could cause race conditions in heavy concurrent usage.
 stack = []
 
 # Amount to move on each command.
@@ -34,7 +34,7 @@ def move():
     calibration on each loop (adjust_for_ambient_noise), which causes a small
     delay but helps with recognition in noisy environments.
     """
-    print("Recording... ctr+c to end")
+    print("Recording...")
 
     while chk:
         print("Listening")
@@ -135,7 +135,7 @@ def record():
                 pass
 
     except KeyboardInterrupt:
-        # Stop listening and exit cleanly when user presses Ctrl+C
+        # Stop listening and exit when user presses Ctrl+C. However this may not work all the time and the program will need to be killed manually.
         print("Stopping")
         chk = False
 
@@ -145,3 +145,4 @@ def record():
 
 
 record()
+
